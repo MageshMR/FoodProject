@@ -1,0 +1,21 @@
+<div class="container">
+    <div class="details">
+        <app-title title="orderForm" fontSize="1.6rem"></app-title>
+        <form [formGroup]="checkoutForm">
+            <text-input [control]="fc.name" label="name"></text-input>
+            <text-input [control]="fc.address" label="address"></text-input>
+        </form>
+        <order-items [order]="order"></order-items>
+    </div>
+    <div>
+        <app-title title="Choose Your address on map" fontSize="1.6rem"></app-title>
+        <app-map [order]="order"></app-map>
+    </div>
+    <div class="buttons-container">
+        <div class="buttons">
+            <button (click)="createOrder()">
+                Go To Payment
+            </button>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,32 @@
+<app-not-found [visible]="!food" resetLinkText="Go To Home Page"></app-not-found>
+<div class="container" *ngIf="food">
+    <img [src]="food.imageUrl" [alt]="food.name">
+    <div class="details">
+        <div class="header">
+            <span class="name">{{food.name}}</span>
+            <span class="favorite{{food.favorite? '' : 'not'}}">❤</span>
+        </div>
+         <div class="stars">
+                <p-rating  [(ngModel)]="food.stars" [stars]="5" [cancel]="false"></p-rating>
+        </div>
+        <div class="product-item-footer">
+                <div class="origins">
+                    <span *ngFor="let origin of food.origins">
+                        {{origin}}
+                    </span>
+                </div>
+            </div>
+            <div class="tags">
+                <a *ngFor="let tag of food.tags" routerLink="/tag/{{tag}}">
+                    {{tag}}
+                </a>
+            </div>
+            <div class="cook-time">
+              <span>Time to Cook About <strong>{{food.cookTime}}</strong> Mintues</span>
+            </div>
+            <div class="price">
+                <span>{{food.price|currency}}</span>
+            </div>
+            <button (click)="addToCart()">Add to Cart</button>
+    </div>
+</div>

@@ -1,0 +1,21 @@
+<div class="container">
+    <div class="details">
+        <app-title title="login"></app-title>
+        <form [formGroup]="loginform" (ngSubmit)="submit()" >
+            <text-input 
+            [control]="fc.email"
+            [showErrorsWhen]="isSubmitted"
+            type="email"
+            label="email"
+            ></text-input>
+             <text-input 
+             [control]="fc.password"
+             [showErrorsWhen]="isSubmitted"
+             type="password"
+             label="password"
+             ></text-input>
+            <default-button text="Login"></default-button>
+        </form>
+        <a [routerLink]="['/register']">Register as New User</a>
+    </div>
+</div>
